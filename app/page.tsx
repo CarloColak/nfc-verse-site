@@ -1,3 +1,4 @@
+export const revalidate = 86400;
 const verses = [
   { reference: "Genesis 1:1", text: "In the beginning God created the heavens and the earth.", theme: "blue" },
   { reference: "Genesis 1:27", text: "So God created mankind in his own image.", theme: "yellow" },
@@ -112,14 +113,16 @@ const themes = {
 };
 
 function getVerseOfDay() {
-  const start = new Date("2026-01-01T00:00:00");
-  const today = new Date();
+  const startUtc = Date.UTC(2026, 0, 1);
+  const now = new Date();
 
-  start.setHours(0, 0, 0, 0);
-  today.setHours(0, 0, 0, 0);
+  const todayUtc = Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate()
+  );
 
-  const diffInMs = today.getTime() - start.getTime();
-  const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+  const diffInDays = Math.floor((todayUtc - startUtc) / (1000 * 60 * 60 * 24));
   const index = ((diffInDays % verses.length) + verses.length) % verses.length;
 
   return verses[index];
