@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ROM.8.18",
+    "theme": "blue",
+    "review": "text-checked-license-pending",
+    "translations": {
+      "en": {"reference":"Romans 8:18","edition":"NIV 2011","source":"https://www.biblegateway.com/passage/?search=Romans+8%3A18&version=NIV","text":"I consider that our present sufferings are not worth comparing with the glory that will be revealed in us.","explanation":"Paul places present suffering in the light of the future glory God promises. This hope can sustain us even when our circumstances have not yet changed."},
+      "de": {"reference":"Römer 8,18","edition":"Einheitsübersetzung 2016","source":"https://www.die-bibel.de/bibel/EUE%2CLXX/ROM.8","text":"Ich bin nämlich überzeugt, dass die Leiden der gegenwärtigen Zeit nichts bedeuten im Vergleich zu der Herrlichkeit, die an uns offenbar werden soll.","explanation":"Paulus stellt heutiges Leid in den Zusammenhang der kommenden Herrlichkeit Gottes. Diese Hoffnung kann uns auch dann tragen, wenn sich an unserer Lage noch nichts geändert hat."},
+      "hr": {"reference":"Rimljanima 8,18","edition":"Šarić (Verbum/HBD)","source":"https://biblija.verbum.hr/plan/104","text":"Sve patnje sadašnjega vremena nisu ništa prema budućoj slavi koja se ima očitovati u nama.","explanation":"Pavao promatra sadašnju patnju u svjetlu buduće slave koju Bog obećava. Ta nas nada može nositi i kada se naše okolnosti još nisu promijenile."}
+    }
+  },
+  {
+    "id": "PHP.4.13",
+    "theme": "green",
+    "review": "text-checked-license-pending",
+    "translations": {
+      "en":{"reference":"Philippians 4:13","edition":"NIV 2011","source":"https://www.biblegateway.com/passage/?search=Philippians+4%3A13&version=NIV","text":"I can do all this through him who gives me strength.","explanation":"Paul has learned to live in abundance and in need through Christ's strength. Whatever today brings, you can seek that same strength and trust."},
+      "de":{"reference":"Philipper 4,13","edition":"Einheitsübersetzung 2016","source":"https://www.bibeltv.de/bibelthek/ELB.E%C3%9C/Phil%204%2C11-13","text":"Alles vermag ich durch den, der mich stärkt.","explanation":"Paulus hat gelernt, mit Überfluss und Mangel durch die Kraft Christi umzugehen. Was heute auch kommt, du kannst auf diese Kraft vertrauen."},
+      "hr":{"reference":"Filipljanima 4,13","edition":"Šarić (Verbum/HBD)","source":"https://www.biblija.verbum.hr/filipljanima/4/13","text":"Sve mogu u onome koji me krijepi.","explanation":"Pavao je naučio živjeti i u obilju i u oskudici snagom koju mu daje Krist. Što god ti današnji dan donese, možeš se pouzdati u tu snagu."}
+    }
+  }
+]
