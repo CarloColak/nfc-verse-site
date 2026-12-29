@@ -1,213 +1,189 @@
-export const revalidate = 86400;
-const verses = [
-  { reference: "Genesis 1:1", text: "In the beginning God created the heavens and the earth.", theme: "blue" },
-  { reference: "Genesis 1:27", text: "So God created mankind in his own image.", theme: "yellow" },
-  { reference: "Genesis 28:15", text: "I am with you and will watch over you wherever you go.", theme: "green" },
-  { reference: "Exodus 14:14", text: "The Lord will fight for you; you need only to be still.", theme: "red" },
-  { reference: "Exodus 33:14", text: "My Presence will go with you, and I will give you rest.", theme: "peach" },
-  { reference: "Deuteronomy 31:6", text: "Be strong and courageous. Do not be afraid; the Lord your God goes with you.", theme: "lavender" },
-  { reference: "Deuteronomy 31:8", text: "The Lord himself goes before you and will be with you.", theme: "cream" },
-  { reference: "Joshua 1:9", text: "Be strong and courageous. Do not be afraid; the Lord your God will be with you wherever you go.", theme: "blue" },
-  { reference: "1 Samuel 16:7", text: "People look at the outward appearance, but the Lord looks at the heart.", theme: "yellow" },
-  { reference: "2 Samuel 22:31", text: "As for God, his way is perfect: The Lord’s word is flawless.", theme: "green" },
-  { reference: "1 Chronicles 16:11", text: "Look to the Lord and his strength; seek his face always.", theme: "red" },
-  { reference: "2 Chronicles 7:14", text: "If my people humble themselves and pray and seek my face, then I will hear from heaven.", theme: "peach" },
-  { reference: "Nehemiah 8:10", text: "The joy of the Lord is your strength.", theme: "lavender" },
-  { reference: "Job 19:25", text: "I know that my redeemer lives.", theme: "cream" },
-  { reference: "Psalm 16:8", text: "I keep my eyes always on the Lord. With him at my right hand, I will not be shaken.", theme: "blue" },
-  { reference: "Psalm 18:2", text: "The Lord is my rock, my fortress and my deliverer.", theme: "yellow" },
-  { reference: "Psalm 23:1", text: "The Lord is my shepherd, I lack nothing.", theme: "green" },
-  { reference: "Psalm 23:4", text: "I will fear no evil, for you are with me.", theme: "red" },
-  { reference: "Psalm 27:1", text: "The Lord is my light and my salvation—whom shall I fear?", theme: "peach" },
-  { reference: "Psalm 27:14", text: "Wait for the Lord; be strong and take heart and wait for the Lord.", theme: "lavender" },
-  { reference: "Psalm 34:8", text: "Taste and see that the Lord is good.", theme: "cream" },
-  { reference: "Psalm 34:17", text: "The righteous cry out, and the Lord hears them.", theme: "blue" },
-  { reference: "Psalm 37:4", text: "Take delight in the Lord, and he will give you the desires of your heart.", theme: "yellow" },
-  { reference: "Psalm 37:5", text: "Commit your way to the Lord; trust in him and he will do this.", theme: "green" },
-  { reference: "Psalm 46:1", text: "God is our refuge and strength, an ever-present help in trouble.", theme: "red" },
-  { reference: "Psalm 46:10", text: "Be still, and know that I am God.", theme: "peach" },
-  { reference: "Psalm 51:10", text: "Create in me a pure heart, O God.", theme: "lavender" },
-  { reference: "Psalm 55:22", text: "Cast your cares on the Lord and he will sustain you.", theme: "cream" },
-  { reference: "Psalm 56:3", text: "When I am afraid, I put my trust in you.", theme: "blue" },
-  { reference: "Psalm 62:6", text: "Truly he is my rock and my salvation; he is my fortress, I will not be shaken.", theme: "yellow" },
-  { reference: "Psalm 73:26", text: "God is the strength of my heart and my portion forever.", theme: "green" },
-  { reference: "Psalm 84:11", text: "No good thing does he withhold from those whose walk is blameless.", theme: "red" },
-  { reference: "Psalm 91:1", text: "Whoever dwells in the shelter of the Most High will rest in the shadow of the Almighty.", theme: "peach" },
-  { reference: "Psalm 91:4", text: "He will cover you with his feathers, and under his wings you will find refuge.", theme: "lavender" },
-  { reference: "Psalm 103:2", text: "Praise the Lord, my soul, and forget not all his benefits.", theme: "cream" },
-  { reference: "Psalm 118:24", text: "This is the day the Lord has made; let us rejoice and be glad in it.", theme: "blue" },
-  { reference: "Psalm 119:105", text: "Your word is a lamp for my feet, a light on my path.", theme: "yellow" },
-  { reference: "Psalm 121:1-2", text: "I lift up my eyes to the mountains—where does my help come from? My help comes from the Lord.", theme: "green" },
-  { reference: "Psalm 139:14", text: "I praise you because I am fearfully and wonderfully made.", theme: "red" },
-  { reference: "Psalm 143:8", text: "Show me the way I should go, for to you I entrust my life.", theme: "peach" },
-  { reference: "Proverbs 3:5-6", text: "Trust in the Lord with all your heart and lean not on your own understanding.", theme: "lavender" },
-  { reference: "Proverbs 4:23", text: "Above all else, guard your heart, for everything you do flows from it.", theme: "cream" },
-  { reference: "Proverbs 16:3", text: "Commit to the Lord whatever you do, and he will establish your plans.", theme: "blue" },
-  { reference: "Proverbs 18:10", text: "The name of the Lord is a fortified tower; the righteous run to it and are safe.", theme: "yellow" },
-  { reference: "Ecclesiastes 3:1", text: "There is a time for everything, and a season for every activity under the heavens.", theme: "green" },
-  { reference: "Isaiah 26:3", text: "You will keep in perfect peace those whose minds are steadfast, because they trust in you.", theme: "red" },
-  { reference: "Isaiah 40:8", text: "The grass withers and the flowers fall, but the word of our God endures forever.", theme: "peach" },
-  { reference: "Isaiah 40:29", text: "He gives strength to the weary and increases the power of the weak.", theme: "lavender" },
-  { reference: "Isaiah 40:31", text: "Those who hope in the Lord will renew their strength.", theme: "cream" },
-  { reference: "Isaiah 41:10", text: "Do not fear, for I am with you; do not be dismayed, for I am your God.", theme: "blue" },
-  { reference: "Isaiah 43:2", text: "When you pass through the waters, I will be with you.", theme: "yellow" },
-  { reference: "Isaiah 54:17", text: "No weapon forged against you will prevail.", theme: "green" },
-  { reference: "Isaiah 55:8-9", text: "My thoughts are not your thoughts, neither are your ways my ways.", theme: "red" },
-  { reference: "Isaiah 58:11", text: "The Lord will guide you always; he will satisfy your needs.", theme: "peach" },
-  { reference: "Jeremiah 17:7", text: "Blessed is the one who trusts in the Lord, whose confidence is in him.", theme: "lavender" },
-  { reference: "Jeremiah 29:11", text: "For I know the plans I have for you, plans to give you hope and a future.", theme: "cream" },
-  { reference: "Jeremiah 33:3", text: "Call to me and I will answer you.", theme: "blue" },
-  { reference: "Lamentations 3:22-23", text: "His mercies never come to an end; they are new every morning.", theme: "yellow" },
-  { reference: "Ezekiel 36:26", text: "I will give you a new heart and put a new spirit in you.", theme: "green" },
-  { reference: "Micah 6:8", text: "Act justly and to love mercy and to walk humbly with your God.", theme: "red" },
-  { reference: "Nahum 1:7", text: "The Lord is good, a refuge in times of trouble.", theme: "peach" },
-  { reference: "Zephaniah 3:17", text: "The Lord your God is with you, the Mighty Warrior who saves.", theme: "lavender" },
-  { reference: "Matthew 5:14", text: "You are the light of the world.", theme: "cream" },
-  { reference: "Matthew 6:21", text: "For where your treasure is, there your heart will be also.", theme: "blue" },
-  { reference: "Matthew 6:33", text: "Seek first his kingdom and his righteousness.", theme: "yellow" },
-  { reference: "Matthew 7:7", text: "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you.", theme: "green" },
-  { reference: "Matthew 11:28", text: "Come to me, all you who are weary and burdened, and I will give you rest.", theme: "red" },
-  { reference: "Matthew 17:20", text: "If you have faith as small as a mustard seed, nothing will be impossible for you.", theme: "peach" },
-  { reference: "Matthew 19:26", text: "With God all things are possible.", theme: "lavender" },
-  { reference: "Matthew 22:37", text: "Love the Lord your God with all your heart and with all your soul and with all your mind.", theme: "cream" },
-  { reference: "Matthew 22:39", text: "Love your neighbor as yourself.", theme: "blue" },
-  { reference: "Matthew 28:20", text: "Surely I am with you always, to the very end of the age.", theme: "yellow" },
-  { reference: "Mark 9:23", text: "Everything is possible for one who believes.", theme: "green" },
-  { reference: "Mark 10:27", text: "With God all things are possible.", theme: "red" },
-  { reference: "Luke 1:37", text: "For no word from God will ever fail.", theme: "peach" },
-  { reference: "Luke 6:31", text: "Do to others as you would have them do to you.", theme: "lavender" },
-  { reference: "Luke 11:9", text: "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you.", theme: "cream" },
-  { reference: "Luke 18:1", text: "Always pray and do not give up.", theme: "blue" },
-  { reference: "John 1:5", text: "The light shines in the darkness, and the darkness has not overcome it.", theme: "yellow" },
-  { reference: "John 3:16", text: "For God so loved the world that he gave his one and only Son.", theme: "green" },
-  { reference: "John 8:12", text: "I am the light of the world. Whoever follows me will never walk in darkness.", theme: "red" },
-  { reference: "John 10:10", text: "I have come that they may have life, and have it to the full.", theme: "peach" },
-  { reference: "John 11:25", text: "I am the resurrection and the life.", theme: "lavender" },
-  { reference: "John 13:34", text: "Love one another. As I have loved you, so you must love one another.", theme: "cream" },
-  { reference: "John 14:6", text: "I am the way and the truth and the life.", theme: "blue" },
-  { reference: "John 14:27", text: "Peace I leave with you; my peace I give you.", theme: "yellow" },
-  { reference: "John 15:5", text: "If you remain in me and I in you, you will bear much fruit.", theme: "green" },
-  { reference: "John 15:13", text: "Greater love has no one than this: to lay down one’s life for one’s friends.", theme: "red" },
-  { reference: "John 16:33", text: "Take heart! I have overcome the world.", theme: "peach" },
-  { reference: "Acts 1:8", text: "You will receive power when the Holy Spirit comes on you.", theme: "lavender" },
-  { reference: "Romans 5:8", text: "God demonstrates his own love for us in this: While we were still sinners, Christ died for us.", theme: "cream" },
-  { reference: "Romans 8:18", text: "Our present sufferings are not worth comparing with the glory that will be revealed.", theme: "blue" },
-  { reference: "Romans 8:28", text: "In all things God works for the good of those who love him.", theme: "yellow" },
-  { reference: "Romans 8:31", text: "If God is for us, who can be against us?", theme: "green" },
-  { reference: "Romans 10:9", text: "If you declare with your mouth, ‘Jesus is Lord,’ and believe in your heart, you will be saved.", theme: "red" },
-  { reference: "Romans 12:2", text: "Be transformed by the renewing of your mind.", theme: "peach" },
-  { reference: "1 Corinthians 10:13", text: "God is faithful; he will not let you be tempted beyond what you can bear.", theme: "lavender" },
-  { reference: "1 Corinthians 13:4-7", text: "Love is patient, love is kind. It always protects, always trusts, always hopes, always perseveres.", theme: "cream" },
-  { reference: "2 Corinthians 5:7", text: "For we live by faith, not by sight.", theme: "blue" },
-  { reference: "Philippians 4:6-7", text: "Do not be anxious about anything, but in every situation, by prayer, present your requests to God.", theme: "yellow" },
-];
+"use client";
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import catalog from "./preview-verses.json";
+import { loadPreferences, saveLanguage, selectDailyVerse, watchLocalDay } from "./verse-engine.mjs";
+import type { Language, Preferences } from "./verse-engine.mjs";
 
 const themes = {
-  blue: { background: "#DCE6F1", foreground: "#5A8FD8" },
-  yellow: { background: "#F7EDB8", foreground: "#C89B1E" },
-  red: { background: "#F4D6D6", foreground: "#C76565" },
-  green: { background: "#DCECD8", foreground: "#5E9B63" },
-  peach: { background: "#F6DDD2", foreground: "#D07A5C" },
-  lavender: { background: "#E6DDF3", foreground: "#7C69B8" },
-  cream: { background: "#F4EFE7", foreground: "#B38A5A" },
+  blue: {bg: "#DCE6F1", fg: "#17477F"},
+  yellow: {bg: "#F7EDB8", fg: "#715511"},
+  red: {bg: "#F4D6D6", fg: "#913C42"},
+  green: {bg: "#DCECD8", fg: "#32623D"},
+  peach: {bg: "#F6DDD2", fg: "#97492D"},
+  lavender: {bg: "#E6DDF3", fg: "#55418C"},
+  cream: {bg: "#F4EFE7", fg: "#795627"},
 };
-
-function getVerseOfDay() {
-  const startUtc = Date.UTC(2026, 0, 1);
-  const now = new Date();
-
-  const todayUtc = Date.UTC(
-    now.getUTCFullYear(),
-    now.getUTCMonth(),
-    now.getUTCDate()
-  );
-
-  const diffInDays = Math.floor((todayUtc - startUtc) / (1000 * 60 * 60 * 24));
-  const index = ((diffInDays % verses.length) + verses.length) % verses.length;
-
-  return verses[index];
+type Theme = keyof typeof themes;
+const text = {
+ en: {heading:"Your verse of the day", explain:"Explain this verse", share:"Share", legal:"Impressum", privacy:"Privacy", close:"Close", download:"Save image", source:"Bible translation", shareError:"Sharing is unavailable. You can save the image instead.", loading:"Loading your verse…"},
+ de: {heading:"Dein Vers des Tages", explain:"Vers erklärt", share:"Teilen", legal:"Impressum", privacy:"Datenschutz", close:"Schließen", download:"Bild speichern", source:"Bibelübersetzung", shareError:"Teilen ist nicht verfügbar. Du kannst das Bild stattdessen speichern.", loading:"Dein Vers wird geladen…"},
+ hr: {heading:"Tvoj stih dana", explain:"Objašnjenje stiha", share:"Podijeli", legal:"Impressum", privacy:"Privatnost", close:"Zatvori", download:"Spremi sliku", source:"Prijevod Biblije", shareError:"Dijeljenje nije dostupno. Umjesto toga možeš spremiti sliku.", loading:"Učitavanje tvog stiha…"}
+};
+const bibleNotice = {
+ en: "English Bible texts are taken from the public-domain World English Bible Updated (engwebp). German and Croatian texts are independent, AI-assisted translations of this edition, not official publisher translations. Verse numbering follows that edition. The brief explanations are AI-assisted editorial reflections for personal understanding and are not Bible text or authoritative theological interpretations.",
+ de: "Die englischen Bibeltexte stammen aus der gemeinfreien World English Bible Updated (engwebp). Die deutschen und kroatischen Fassungen sind eigenständige, KI-unterstützte Übersetzungen dieser Ausgabe, keine offiziellen Verlagsübersetzungen. Die Verszählung folgt dieser Ausgabe. Die kurzen Erklärungen sind KI-unterstützte redaktionelle Einordnungen zur persönlichen Reflexion, kein Bibeltext und keine verbindliche theologische Auslegung.",
+ hr: "Engleski biblijski tekstovi preuzeti su iz izdanja World English Bible Updated (engwebp), koje je u javnoj domeni. Njemački i hrvatski tekstovi samostalni su prijevodi toga izdanja uz pomoć umjetne inteligencije, a ne službeni prijevodi nakladnika. Brojevi stihova slijede to izdanje. Kratka objašnjenja urednički su osvrti izrađeni uz pomoć umjetne inteligencije, namijenjeni osobnom promišljanju; nisu biblijski tekst ni službena teološka tumačenja."
+};
+const privacyNotice = {
+ en: [
+ "Controller: Buna Bracelets, Carlo Gabriel Colak, Brahmsstraße 27, 63179 Obertshausen, Germany. Contact: bunabracelets@outlook.com.",
+ "Hosting: Vercel Inc. (USA) delivers this site. Technical access information, including IP address, request time, browser and requested resource, may be processed to make the site available, secure it and diagnose errors. The purpose is reliable and secure operation; the intended legal basis is our legitimate interest under Article 6(1)(f) GDPR. Providing technical connection data is necessary to load the page. Access records are retained only as required for these purposes, subject to the hosting provider's applicable retention settings.",
+ "Vercel and its service providers may process data outside the EEA. Vercel publishes information on its EU–US Data Privacy Framework certification and contractual safeguards, including standard contractual clauses, in its privacy notice and data processing addendum (links below).",
+ "Local settings: To provide your personal daily verse and remember your language, the browser stores a random number, the first calendar day and the selected language on your device. These are not sent to Buna by this application. The settings remain until you clear them or your browser removes them. The intended basis for functional storage is section 25(2)(2) TDDDG insofar as necessary for the requested service; any related personal-data processing relies on Article 6(1)(f) GDPR. You can clear the settings using your browser's site-data controls. There are no user accounts or advertising or analytics trackers in this application code.",
+ "External links and sharing: Instagram and the Bible source are external sites. When you open a link, the respective provider may receive connection data. Sharing or saving a verse image is initiated by you; the selected app handles any further processing under its own privacy rules. No Instagram widget is embedded.",
+ "Email contact: If you contact us, we process the information you provide to respond to your request (Article 6(1)(b) or (f) GDPR, depending on the subject). We retain it as necessary to handle the request and meet applicable legal retention duties.",
+ "Your rights: Subject to the GDPR, you may request access, correction, erasure, restriction or portability, and object to processing based on legitimate interests. Where consent is used, it may be withdrawn at any time. You may also complain to a supervisory authority, including the Hessian Commissioner for Data Protection and Freedom of Information. We do not use automated decisions with legal or similarly significant effects."
+ ],
+ de: [
+ "Verantwortlicher: Buna Bracelets, Carlo Gabriel Colak, Brahmsstraße 27, 63179 Obertshausen, Deutschland. Kontakt: bunabracelets@outlook.com.",
+ "Hosting: Die Website wird über Vercel Inc. (USA) bereitgestellt. Dabei können technische Zugriffsdaten wie IP-Adresse, Zeitpunkt, Browser und angeforderte Ressource verarbeitet werden, um die Seite auszuliefern, zu sichern und Fehler zu beheben. Zweck ist der zuverlässige und sichere Betrieb; als Rechtsgrundlage ist unser berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO vorgesehen. Technische Verbindungsdaten sind für den Aufruf der Seite erforderlich. Zugriffsprotokolle werden zweckgebunden nach Maßgabe der anwendbaren Speichereinstellungen des Hostinganbieters aufbewahrt.",
+ "Drittlandübermittlung: Vercel und seine Dienstleister können Daten außerhalb des EWR verarbeiten. Vercel informiert in seinen Datenschutzhinweisen und seiner Vereinbarung zur Auftragsverarbeitung über die Zertifizierung nach dem EU-US Data Privacy Framework und vertragliche Garantien einschließlich Standardvertragsklauseln (Links unten).",
+ "Lokale Einstellungen: Für deinen persönlichen Tagesvers und die gewählte Sprache werden eine Zufallsnummer, der erste Kalendertag und die Sprache im Browser auf deinem Gerät gespeichert. Diese Werte werden durch diese Anwendung nicht an Buna übermittelt. Sie bleiben gespeichert, bis du sie löschst oder der Browser sie entfernt. Als Grundlage der funktionalen Speicherung ist § 25 Abs. 2 Nr. 2 TDDDG vorgesehen, soweit sie für den gewünschten Dienst erforderlich ist; eine damit verbundene personenbezogene Verarbeitung stützt sich auf Art. 6 Abs. 1 lit. f DSGVO. Du kannst die Werte über die Website-Dateneinstellungen deines Browsers löschen. Der Anwendungscode enthält keine Nutzerkonten, Werbe- oder Analyse-Tracker.",
+ "Externe Links und Teilen: Instagram und die Bibelquelle sind externe Webseiten. Beim Öffnen können Verbindungsdaten an den jeweiligen Anbieter gelangen. Das Teilen oder Speichern eines Versbildes erfolgt auf deine Veranlassung; für die weitere Verarbeitung in einer ausgewählten App gelten deren Datenschutzhinweise. Ein Instagram-Widget ist nicht eingebunden.",
+ "E-Mail-Kontakt: Wenn du uns kontaktierst, verarbeiten wir deine Angaben zur Beantwortung deiner Anfrage (je nach Anliegen Art. 6 Abs. 1 lit. b oder f DSGVO). Wir speichern sie, solange dies zur Bearbeitung beziehungsweise zur Erfüllung gesetzlicher Aufbewahrungspflichten nötig ist.",
+ "Deine Rechte: Nach Maßgabe der DSGVO hast du Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit sowie Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen. Soweit eine Einwilligung erteilt wurde, kannst du sie jederzeit widerrufen. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit. Es finden keine automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung statt."
+ ],
+ hr: [
+ "Voditelj obrade: Buna Bracelets, Carlo Gabriel Colak, Brahmsstraße 27, 63179 Obertshausen, Njemačka. Kontakt: bunabracelets@outlook.com.",
+ "Hosting: Stranicu pruža Vercel Inc. (SAD). Tehnički podaci o pristupu, poput IP adrese, vremena zahtjeva, preglednika i traženog resursa, mogu se obrađivati radi prikaza stranice, sigurnosti i otklanjanja pogrešaka. Svrha je pouzdan i siguran rad; predviđena pravna osnova naš je legitimni interes prema članku 6. stavku 1. točki (f) GDPR-a. Tehnički podaci o vezi potrebni su za učitavanje stranice. Zapisi o pristupu čuvaju se u skladu s tom svrhom i primjenjivim postavkama pružatelja hostinga.",
+ "Prijenos u treće zemlje: Vercel i njegovi pružatelji usluga mogu obrađivati podatke izvan EGP-a. U obavijesti o privatnosti i dodatku o obradi podataka Vercel navodi svoje certificiranje prema okviru EU–SAD za zaštitu podataka i ugovorne zaštitne mjere, uključujući standardne ugovorne klauzule (poveznice u nastavku).",
+ "Lokalne postavke: Radi osobnog dnevnog stiha i pamćenja jezika preglednik na vašem uređaju pohranjuje slučajni broj, prvi kalendarski dan i odabrani jezik. Ova aplikacija te vrijednosti ne šalje Buni. Ostaju pohranjene dok ih vi ili preglednik ne izbrišete. Predviđena osnova za funkcionalnu pohranu jest § 25. st. 2. t. 2. njemačkog TDDDG-a, u mjeri nužnoj za zatraženu uslugu; povezana obrada osobnih podataka temelji se na članku 6. stavku 1. točki (f) GDPR-a. Vrijednosti možete izbrisati u postavkama podataka web-mjesta u pregledniku. Kod aplikacije ne sadrži korisničke račune ni alate za oglašavanje ili analitiku.",
+ "Vanjske poveznice i dijeljenje: Instagram i izvor Biblije vanjske su stranice. Otvaranjem poveznice podaci o vezi mogu se prenijeti pružatelju tih usluga. Dijeljenje ili spremanje slike stiha pokrećete sami; za daljnju obradu u odabranoj aplikaciji vrijede njezina pravila privatnosti. Instagramov dodatak nije ugrađen.",
+ "Kontakt e-poštom: Ako nam se javite, obrađujemo podatke koje nam pružite radi odgovora na upit (ovisno o upitu, članak 6. stavak 1. točka (b) ili (f) GDPR-a). Čuvamo ih koliko je potrebno za obradu upita i ispunjenje zakonskih obveza čuvanja.",
+ "Vaša prava: U skladu s GDPR-om imate pravo na pristup, ispravak, brisanje, ograničenje i prenosivost podataka te prigovor na obradu na temelju legitimnog interesa. Ako ste dali privolu, možete je povući u bilo kojem trenutku. Možete se žaliti nadzornom tijelu, uključujući povjerenika za zaštitu podataka i slobodu informiranja u Hessenu. Ne donosimo automatizirane odluke s pravnim ili slično značajnim učincima."
+ ]
+};
+const languages: Language[] = ["en","de","hr"];
+const languageNames = {en:"English",de:"Deutsch",hr:"Hrvatski"};
+const LOGO="/buna-logo.png";
+function storage() { try { return window.localStorage; } catch { return undefined; } }
+function InstagramIcon(){return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>}
+function ShareIcon(){return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>}
+function Logo() {
+ return <svg className="buna-logo" viewBox="252 378 980 294" role="img" aria-label="Buna Bracelets">
+   <defs>
+     <filter id="invert-logo" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="-1 0 0 0 1  0 -1 0 0 1  0 0 -1 0 1  0 0 0 1 0"/></filter>
+     <mask id="logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024" style={{maskType:"luminance"}}><image href={LOGO} width="1536" height="1024" filter="url(#invert-logo)" /></mask>
+   </defs>
+   <rect x="0" y="0" width="1536" height="1024" fill="currentColor" mask="url(#logo-mask)"/>
+ </svg>;
 }
-
-function getFontSize(text: string) {
-  const length = text.length;
-
-  if (length <= 35) return "64px";
-  if (length <= 55) return "56px";
-  if (length <= 80) return "48px";
-  if (length <= 110) return "42px";
-  return "36px";
+function wrap(ctx:CanvasRenderingContext2D,value:string,max:number) {
+ const result:string[]=[];let line="";
+ for(const word of value.split(/\s+/)) {
+   const candidate=line?line+" "+word:word;
+   if(line && ctx.measureText(candidate).width>max){result.push(line);line=word;}else line=candidate;
+ }
+ if(line)result.push(line);
+ return result;
 }
-
-function getLineHeight(text: string) {
-  const length = text.length;
-
-  if (length <= 55) return "0.98";
-  if (length <= 90) return "1.02";
-  return "1.06";
+async function storyImage(value:string,reference:string,palette:{fg:string;bg:string}):Promise<Blob>{
+ const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1920;
+ const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");
+ ctx.fillStyle=palette.bg;ctx.fillRect(0,0,1080,1920);
+ ctx.fillStyle=palette.fg;ctx.textBaseline="top";
+ let size=116, lines:string[]=[];
+ do {ctx.font="bold "+size+"px Georgia, serif";lines=wrap(ctx,value,850);if(lines.length*size*1.1<=900&&lines.every(line=>ctx.measureText(line).width<=850))break;size-=4;}while(size>38);
+ const leading=size*1.1, y=900-(lines.length*leading)/2;
+ lines.forEach((line,i)=>ctx.fillText(line,115,y+i*leading));
+ ctx.font="32px Arial, sans-serif";ctx.fillText(reference.toUpperCase(),115,y+lines.length*leading+65,850);
+ const logo=new Image();logo.src=LOGO;
+ try {
+   await logo.decode();
+   const mask=document.createElement("canvas");mask.width=980;mask.height=294;
+   const m=mask.getContext("2d");if(!m)throw Error("Logo unavailable");
+   m.drawImage(logo,252,378,980,294,0,0,980,294);
+   const data=m.getImageData(0,0,980,294);
+   for(let i=0;i<data.data.length;i+=4){const gray=(data.data[i]+data.data[i+1]+data.data[i+2])/3;data.data[i]=0;data.data[i+1]=0;data.data[i+2]=0;data.data[i+3]=255-gray;}
+   m.putImageData(data,0,0);m.globalCompositeOperation="source-in";m.fillStyle=palette.fg;m.fillRect(0,0,980,294);
+   ctx.drawImage(mask,385,1465,310,93);
+ }catch{ctx.textAlign="center";ctx.font="bold 54px Arial, sans-serif";ctx.fillText("buna",540,1500);}
+ ctx.textAlign="center";ctx.font="25px Arial, sans-serif";ctx.fillText("@bunabracelets",540,1610);
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Image failed")),"image/png"));
 }
-
-export default function Home() {
-  const verse = getVerseOfDay();
-  const theme = themes[verse.theme as keyof typeof themes];
-
-  return (
-    <main
-      style={{
-        backgroundColor: theme.background,
-        width: "100vw",
-        height: "100vh",
-        overflow: "hidden",
-      }}
-    >
-      <section
-        style={{
-          width: "100%",
-          maxWidth: "430px",
-          height: "100%",
-          margin: "0 auto",
-          padding: "56px 34px 42px 34px",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          boxSizing: "border-box",
-        }}
-      >
-        <div />
-
-        <div style={{ flex: 1, display: "flex", alignItems: "center" }}>
-          <h1
-            style={{
-              color: theme.foreground,
-              fontFamily: "serif",
-              fontWeight: 700,
-              fontSize: getFontSize(verse.text),
-              lineHeight: getLineHeight(verse.text),
-              letterSpacing: "-0.05em",
-              margin: 0,
-              maxWidth: "310px",
-              textWrap: "balance",
-            }}
-          >
-            {verse.text}
-          </h1>
-        </div>
-
-        <div style={{ paddingBottom: "8px" }}>
-          <p
-            style={{
-              color: theme.foreground,
-              margin: 0,
-              textAlign: "center",
-              letterSpacing: "0.22em",
-              fontSize: "16px",
-              textTransform: "uppercase",
-              fontWeight: 500,
-            }}
-          >
-            {verse.reference}
-          </p>
-        </div>
-      </section>
-    </main>
-  );
+export default function Home(){
+ const [preferences,setPreferences]=useState<Preferences|null>(null);
+ const [date,setDate]=useState<Date|null>(null);
+ const [expanded,setExpanded]=useState(false);
+ const [dialog,setDialog]=useState<"legal"|"privacy"|"share"|null>(null);
+ const [image,setImage]=useState<{key:string;file:File}|null>(null);
+ const [shareError,setShareError]=useState(false);
+ const modal=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{
+   let stop: (()=>void) | undefined;
+   const timer=window.setTimeout(()=>{
+     const initial=loadPreferences(storage());
+     setPreferences(initial);
+     stop=watchLocalDay(next=>{setDate(next);setExpanded(false);});
+   },0);
+   return ()=>{window.clearTimeout(timer);stop?.();};
+ },[]);
+ const lang=preferences?.language??"en";
+ const labels=text[lang];
+ const verse=preferences&&date?selectDailyVerse(catalog,preferences,date):null;
+ const palette=themes[(verse?.theme as Theme)??"blue"];
+ const translated=verse?.translations[lang];
+ const imageKey=verse?verse.id+"-"+lang+"-"+palette.bg:"";
+ useEffect(()=>{document.documentElement.lang=lang;},[lang]);
+ useEffect(()=>{
+   if(!translated)return;
+   let cancelled=false;
+   storyImage(translated.text,translated.reference,palette).then(blob=>{
+     if(!cancelled)setImage({key:imageKey,file:new File([blob],"buna-verse.png",{type:"image/png"})});
+   }).catch(()=>{});
+   return()=>{cancelled=true;};
+ },[translated,palette,imageKey]);
+ useEffect(()=>{
+   if(dialog&&!modal.current?.open)modal.current?.showModal();
+   else if(!dialog&&modal.current?.open)modal.current?.close();
+ },[dialog]);
+ function selectLanguage(next:Language){
+   if(!preferences)return;
+   setPreferences(saveLanguage(storage(),preferences,next));
+ }
+ function download(){
+   if(!image||image.key!==imageKey)return;
+   const url=URL.createObjectURL(image.file),a=document.createElement("a");
+   a.href=url;a.download=image.file.name;document.body.appendChild(a);a.click();a.remove();
+   window.setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }
+ async function share(){
+   setShareError(false);
+   if(!image||image.key!==imageKey){setDialog("share");return;}
+   if(navigator.share&&navigator.canShare?.({files:[image.file]})){
+     try{await navigator.share({files:[image.file]});return;}catch(e){if(e instanceof DOMException&&e.name==="AbortError")return;setShareError(true);}
+   }
+   setDialog("share");
+ }
+ const colors={"--buna-bg":palette.bg,"--buna-ink":palette.fg} as CSSProperties;
+ return <main className="buna" style={colors}>
+  <div className="buna-shell">
+   <header className="buna-header"><Logo/><nav className="languages" aria-label="Language">
+    {languages.map(code=><button type="button" key={code} onClick={()=>selectLanguage(code)} aria-label={languageNames[code]} aria-pressed={lang===code} className={lang===code?"active":""}>{code.toUpperCase()}</button>)}
+   </nav></header>
+   <section className="verse-area" aria-live="polite">
+    <p className="eyebrow">{labels.heading}</p>
+    {translated?<div className="verse-content" key={verse.id}>
+     <h1 className={translated.text.length>135?"long":translated.text.length>90?"medium":""}>{translated.text}</h1>
+     <a className="verse-ref" href={translated.source} target="_blank" rel="noreferrer">{translated.reference}</a>
+     <div className="explain"><button type="button" className="pill" aria-expanded={expanded} aria-controls="explanation" onClick={()=>setExpanded(v=>!v)}>{labels.explain}<span aria-hidden="true">{expanded?"−":"+"}</span></button>
+     {expanded&&<p id="explanation">{translated.explanation}</p>}</div>
+    </div>:<p className="loading">{labels.loading}</p>}
+   </section>
+   <footer className="buna-footer">
+    <div className="social">
+     <button type="button" className="share" onClick={share} disabled={!translated||image?.key!==imageKey}><ShareIcon/><span>{labels.share}</span></button>
+     <a className="instagram" href="https://www.instagram.com/bunabracelets/" target="_blank" rel="noreferrer"><InstagramIcon/><span>@bunabracelets</span></a>
+    </div>
+    <div className="legal"><button type="button" onClick={()=>setDialog("legal")}>{labels.legal}</button><span>·</span><button type="button" onClick={()=>setDialog("privacy")}>{labels.privacy}</button></div>
+   </footer>
+  </div>
+  <dialog ref={modal} onClose={()=>setDialog(null)} style={colors} className="buna-dialog">
+    <button className="close" type="button" onClick={()=>setDialog(null)} aria-label={labels.close}>×</button>
+    {dialog==="legal"&&<><h2>Impressum</h2><p>Buna Bracelets<br/>Carlo Gabriel Colak<br/>Brahmsstraße 27<br/>63179 Obertshausen, Deutschland</p><p><a href="mailto:bunabracelets@outlook.com">bunabracelets@outlook.com</a></p><p>{bibleNotice[lang]} <a href="https://ebible.org/engwebp/copyright.htm" target="_blank" rel="noreferrer">World English Bible</a>.</p></>}
+    {dialog==="privacy"&&<><h2>{labels.privacy}</h2>{privacyNotice[lang].map((paragraph,index)=><p key={index}>{paragraph}</p>)}<p><a href="mailto:bunabracelets@outlook.com">bunabracelets@outlook.com</a></p><p><a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">Vercel Privacy Notice</a> · <a href="https://vercel.com/legal/dpa" target="_blank" rel="noreferrer">Vercel DPA</a></p><p><a href="https://datenschutz.hessen.de/service/beschwerde-uebermitteln" target="_blank" rel="noreferrer">HBDI</a></p></>}
+    {dialog==="share"&&<><h2>{labels.share}</h2>{shareError&&<p>{labels.shareError}</p>}<button onClick={download} type="button" className="pill" disabled={!image||image.key!==imageKey}>{labels.download}</button></>}
+  </dialog>
+ </main>;
 }

@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body { font-family: Arial, Helvetica, sans-serif; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+button:disabled { opacity: .48; cursor: default; }
+.buna { min-height: 100svh; width: 100%; background: var(--buna-bg); color: var(--buna-ink); }
+.buna-shell { width: min(100%, 430px); min-height: 100svh; margin: auto; padding: max(26px, env(safe-area-inset-top)) 27px max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+.buna-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.buna-logo { display:block; width: 126px; height:auto; flex:none; }
+.languages {display:flex;gap:8px;align-items:center;}
+.languages button {width:39px;height:39px;border-radius:50%;border:1.2px solid currentColor;display:grid;place-items:center;font-size:13px;font-weight:600;background:transparent;}
+.languages button.active {background:var(--buna-ink);color:var(--buna-bg);border-color:var(--buna-ink);}
+.verse-area { flex: 1; padding-top: clamp(44px, 8vh, 85px); padding-bottom:40px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; margin:0 0 clamp(35px, 6vh, 62px); }
+.verse-content h1 { font-family:Georgia,"Times New Roman",serif; font-size: clamp(42px, 11vw, 55px); line-height: .99; letter-spacing:-.042em; font-weight:700; margin:0; max-width:100%; overflow-wrap:break-word; }
+.verse-content h1.medium {font-size:clamp(34px, 9.2vw, 46px);line-height:1.04;}
+.verse-content h1.long {font-size:clamp(30px,8vw,40px);line-height:1.08;}
+.verse-ref { display:block; text-transform:uppercase; font-weight:600; letter-spacing:.14em; font-size:12px; margin-top:27px; text-decoration:none; line-height:1.6; }
+.edition {font-weight:400;letter-spacing:.04em;font-size:10px;}
+.explain { margin-top:35px; }
+.pill { display:inline-flex; gap:12px; align-items:center; background:var(--buna-ink); color:var(--buna-bg); border:0; font-size:14px; font-weight:600; min-height:42px; border-radius:999px; padding:9px 18px; }
+.pill span {font-size:20px;line-height:1;}
+.explain p {font-size:15px;line-height:1.48;margin:17px 0 0;}
+.buna-footer {margin-top:auto;}
+.social {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;}
+.social button,.social a { display:inline-flex; gap:5px;align-items:center;min-height:44px;background:transparent;border:0;text-decoration:none;white-space:nowrap; }
+.social .share {grid-column:1;justify-self:start;font-size:11px;}
+.social .instagram {grid-column:2;justify-self:center;font-size:13px;}
+.legal {display:flex;justify-content:center;align-items:center;gap:9px;margin-top:8px;font-size:11px;}
+.legal button {border:0;background:transparent;padding:8px 0;}
+.buna-dialog {position:fixed;inset:0;margin:auto;max-width:min(400px,90vw);max-height:85svh;padding:30px 24px;border:0;border-radius:16px;background:var(--buna-bg);color:var(--buna-ink);overflow:auto;}
+.buna-dialog::backdrop {background:#0007;}
+.buna-dialog h2 {font-size:24px;font-weight:700;margin:0 0 15px;}
+.buna-dialog p {font-size:14px;line-height:1.5;margin:12px 0;}
+.buna-dialog .close {position:absolute;top:8px;right:12px;font-size:26px;border:0;background:transparent;}
+.loading {font-size:15px;}
+@media (max-width:350px){.buna-shell{padding-inline:19px}.buna-logo{width:109px}.languages{gap:5px}.languages button{width:35px;height:35px}.social{gap:3px}.social .instagram{font-size:11px}.social .share span{display:none}.verse-area{padding-top:35px}.eyebrow{letter-spacing:.14em}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
