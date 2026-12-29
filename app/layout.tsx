@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Buna | Your Verse of the Day – Preview",
+  title: "Buna | Your Verse of the Day",
   description: "Buna Bracelets. Your daily reminder.",
   robots: { index: false, follow: false },
 };

@@ -16,19 +16,43 @@ const themes = {
 };
 type Theme = keyof typeof themes;
 const text = {
- en: {heading:"Your verse of the day", explain:"Explain this verse", share:"Share", legal:"Impressum", privacy:"Privacy", close:"Close", download:"Save image", demo:"Preview · 200 verse entries", source:"Bible translation", shareError:"Sharing is unavailable. You can save the image instead.", loading:"Loading your verse…"},
- de: {heading:"Dein Vers des Tages", explain:"Vers erklärt", share:"Teilen", legal:"Impressum", privacy:"Datenschutz", close:"Schließen", download:"Bild speichern", demo:"Testversion · 200 Bibelstellen", source:"Bibelübersetzung", shareError:"Teilen ist nicht verfügbar. Du kannst das Bild stattdessen speichern.", loading:"Dein Vers wird geladen…"},
- hr: {heading:"Tvoj stih dana", explain:"Objašnjenje stiha", share:"Podijeli", legal:"Impressum", privacy:"Privatnost", close:"Zatvori", download:"Spremi sliku", demo:"Testna verzija · 200 biblijskih mjesta", source:"Prijevod Biblije", shareError:"Dijeljenje nije dostupno. Umjesto toga možeš spremiti sliku.", loading:"Učitavanje tvog stiha…"}
+ en: {heading:"Your verse of the day", explain:"Explain this verse", share:"Share", legal:"Impressum", privacy:"Privacy", close:"Close", download:"Save image", source:"Bible translation", shareError:"Sharing is unavailable. You can save the image instead.", loading:"Loading your verse…"},
+ de: {heading:"Dein Vers des Tages", explain:"Vers erklärt", share:"Teilen", legal:"Impressum", privacy:"Datenschutz", close:"Schließen", download:"Bild speichern", source:"Bibelübersetzung", shareError:"Teilen ist nicht verfügbar. Du kannst das Bild stattdessen speichern.", loading:"Dein Vers wird geladen…"},
+ hr: {heading:"Tvoj stih dana", explain:"Objašnjenje stiha", share:"Podijeli", legal:"Impressum", privacy:"Privatnost", close:"Zatvori", download:"Spremi sliku", source:"Prijevod Biblije", shareError:"Dijeljenje nije dostupno. Umjesto toga možeš spremiti sliku.", loading:"Učitavanje tvog stiha…"}
 };
 const bibleNotice = {
- en: "Bible texts: English passages are from the public-domain World English Bible Updated (engwebp). German and Croatian texts are our draft AI-assisted translations from that edition, not official publisher editions. The numbering follows this English edition. Explanations are independently written, AI-assisted editorial reflections; they are not Bible text. The translations and explanations await final language and theological review.",
- de: "Bibeltexte: Die englischen Stellen stammen aus der gemeinfreien World English Bible Updated (engwebp). Deutsch und Kroatisch sind eigene, KI-unterstützte Übersetzungsentwürfe aus dieser Ausgabe, keine offiziellen Verlagsübersetzungen. Die Verszählung folgt dieser englischen Ausgabe. Die Erklärungen sind eigenständig verfasste, KI-unterstützte redaktionelle Einordnungen und kein Bibeltext. Sprachliche und theologische Endprüfung ausstehend.",
- hr: "Biblijski tekstovi: Engleski tekst preuzet je iz izdanja World English Bible Updated (engwebp), koje je u javnoj domeni. Njemački i hrvatski tekst vlastiti su nacrti prijevoda iz tog izdanja uz pomoć umjetne inteligencije, a ne službena izdanja nakladnika. Brojevi redaka slijede englesko izdanje. Objašnjenja su samostalno napisana urednička tumačenja uz pomoć umjetne inteligencije i nisu dio biblijskog teksta. Završna jezična i teološka provjera još nije dovršena."
+ en: "English Bible texts are taken from the public-domain World English Bible Updated (engwebp). German and Croatian texts are independent, AI-assisted translations of this edition, not official publisher translations. Verse numbering follows that edition. The brief explanations are AI-assisted editorial reflections for personal understanding and are not Bible text or authoritative theological interpretations.",
+ de: "Die englischen Bibeltexte stammen aus der gemeinfreien World English Bible Updated (engwebp). Die deutschen und kroatischen Fassungen sind eigenständige, KI-unterstützte Übersetzungen dieser Ausgabe, keine offiziellen Verlagsübersetzungen. Die Verszählung folgt dieser Ausgabe. Die kurzen Erklärungen sind KI-unterstützte redaktionelle Einordnungen zur persönlichen Reflexion, kein Bibeltext und keine verbindliche theologische Auslegung.",
+ hr: "Engleski biblijski tekstovi preuzeti su iz izdanja World English Bible Updated (engwebp), koje je u javnoj domeni. Njemački i hrvatski tekstovi samostalni su prijevodi toga izdanja uz pomoć umjetne inteligencije, a ne službeni prijevodi nakladnika. Brojevi stihova slijede to izdanje. Kratka objašnjenja urednički su osvrti izrađeni uz pomoć umjetne inteligencije, namijenjeni osobnom promišljanju; nisu biblijski tekst ni službena teološka tumačenja."
 };
 const privacyNotice = {
- en: ["This is a privacy draft for the test version. The site operator is Buna Bracelets, Carlo Gabriel Colak, Brahmsstraße 27, 63179 Obertshausen, Germany.", "The page stores the selected language, a random number and the first calendar day locally in your browser to remember the language and display a personal verse cycle. You can erase these values in your browser settings. No account or additional advertising or analytics trackers are included in this code.", "The site is hosted by Vercel. Technical access information, such as IP addresses and server logs, may be processed when delivering the site. Instagram is an external link; using the sharing function may transfer the verse image to the app you select.", "Final details on the Vercel configuration, storage periods, legal bases, international transfers and data subject rights must be verified before release."],
- de: ["Datenschutzentwurf für die Testversion. Verantwortlich: Buna Bracelets, Carlo Gabriel Colak, Brahmsstraße 27, 63179 Obertshausen, Deutschland.", "Die Seite speichert die gewählte Sprache, eine zufällige Nummer und den ersten Kalendertag lokal im Browser, um die Sprache zu merken und eine persönliche Versfolge anzuzeigen. Diese Werte können in den Browsereinstellungen gelöscht werden. Der Code enthält keine Benutzerkonten und keine zusätzlichen Werbe- oder Analyse-Tracker.", "Die Seite wird über Vercel bereitgestellt. Bei der Auslieferung können technische Zugriffsdaten wie IP-Adressen und Serverprotokolle verarbeitet werden. Instagram ist ein externer Link; beim Teilen kann das Versbild an die ausgewählte App übermittelt werden.", "Die tatsächliche Vercel-Konfiguration, Speicherdauer, Rechtsgrundlagen, Drittlandübermittlungen und Betroffenenrechte müssen vor Veröffentlichung abschließend geprüft werden."],
- hr: ["Nacrt obavijesti o privatnosti za testnu verziju. Voditelj obrade: Buna Bracelets, Carlo Gabriel Colak, Brahmsstraße 27, 63179 Obertshausen, Njemačka.", "Stranica lokalno u pregledniku sprema odabrani jezik, slučajni broj i prvi kalendarski dan kako bi zapamtila jezik i prikazivala osobni slijed stihova. Te podatke možete izbrisati u postavkama preglednika. Ovaj kod ne uključuje korisničke račune ni dodatne alate za oglašavanje ili analitiku.", "Stranica je smještena na Vercelu. Pri prikazu stranice mogu se obrađivati tehnički podaci o pristupu poput IP adresa i zapisa poslužitelja. Instagram je vanjska poveznica; pri dijeljenju se slika stiha može prenijeti u odabranu aplikaciju.", "Stvarne postavke Vercela, razdoblja pohrane, pravne osnove, međunarodni prijenosi i prava ispitanika moraju se provjeriti prije objave."]
+ en: [
+ "Controller: Buna Bracelets, Carlo Gabriel Colak, Brahmsstraße 27, 63179 Obertshausen, Germany. Contact: bunabracelets@outlook.com.",
+ "Hosting: Vercel Inc. (USA) delivers this site. Technical access information, including IP address, request time, browser and requested resource, may be processed to make the site available, secure it and diagnose errors. The purpose is reliable and secure operation; the intended legal basis is our legitimate interest under Article 6(1)(f) GDPR. Providing technical connection data is necessary to load the page. Access records are retained only as required for these purposes, subject to the hosting provider's applicable retention settings.",
+ "Vercel and its service providers may process data outside the EEA. Vercel publishes information on its EU–US Data Privacy Framework certification and contractual safeguards, including standard contractual clauses, in its privacy notice and data processing addendum (links below).",
+ "Local settings: To provide your personal daily verse and remember your language, the browser stores a random number, the first calendar day and the selected language on your device. These are not sent to Buna by this application. The settings remain until you clear them or your browser removes them. The intended basis for functional storage is section 25(2)(2) TDDDG insofar as necessary for the requested service; any related personal-data processing relies on Article 6(1)(f) GDPR. You can clear the settings using your browser's site-data controls. There are no user accounts or advertising or analytics trackers in this application code.",
+ "External links and sharing: Instagram and the Bible source are external sites. When you open a link, the respective provider may receive connection data. Sharing or saving a verse image is initiated by you; the selected app handles any further processing under its own privacy rules. No Instagram widget is embedded.",
+ "Email contact: If you contact us, we process the information you provide to respond to your request (Article 6(1)(b) or (f) GDPR, depending on the subject). We retain it as necessary to handle the request and meet applicable legal retention duties.",
+ "Your rights: Subject to the GDPR, you may request access, correction, erasure, restriction or portability, and object to processing based on legitimate interests. Where consent is used, it may be withdrawn at any time. You may also complain to a supervisory authority, including the Hessian Commissioner for Data Protection and Freedom of Information. We do not use automated decisions with legal or similarly significant effects."
+ ],
+ de: [
+ "Verantwortlicher: Buna Bracelets, Carlo Gabriel Colak, Brahmsstraße 27, 63179 Obertshausen, Deutschland. Kontakt: bunabracelets@outlook.com.",
+ "Hosting: Die Website wird über Vercel Inc. (USA) bereitgestellt. Dabei können technische Zugriffsdaten wie IP-Adresse, Zeitpunkt, Browser und angeforderte Ressource verarbeitet werden, um die Seite auszuliefern, zu sichern und Fehler zu beheben. Zweck ist der zuverlässige und sichere Betrieb; als Rechtsgrundlage ist unser berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO vorgesehen. Technische Verbindungsdaten sind für den Aufruf der Seite erforderlich. Zugriffsprotokolle werden zweckgebunden nach Maßgabe der anwendbaren Speichereinstellungen des Hostinganbieters aufbewahrt.",
+ "Drittlandübermittlung: Vercel und seine Dienstleister können Daten außerhalb des EWR verarbeiten. Vercel informiert in seinen Datenschutzhinweisen und seiner Vereinbarung zur Auftragsverarbeitung über die Zertifizierung nach dem EU-US Data Privacy Framework und vertragliche Garantien einschließlich Standardvertragsklauseln (Links unten).",
+ "Lokale Einstellungen: Für deinen persönlichen Tagesvers und die gewählte Sprache werden eine Zufallsnummer, der erste Kalendertag und die Sprache im Browser auf deinem Gerät gespeichert. Diese Werte werden durch diese Anwendung nicht an Buna übermittelt. Sie bleiben gespeichert, bis du sie löschst oder der Browser sie entfernt. Als Grundlage der funktionalen Speicherung ist § 25 Abs. 2 Nr. 2 TDDDG vorgesehen, soweit sie für den gewünschten Dienst erforderlich ist; eine damit verbundene personenbezogene Verarbeitung stützt sich auf Art. 6 Abs. 1 lit. f DSGVO. Du kannst die Werte über die Website-Dateneinstellungen deines Browsers löschen. Der Anwendungscode enthält keine Nutzerkonten, Werbe- oder Analyse-Tracker.",
+ "Externe Links und Teilen: Instagram und die Bibelquelle sind externe Webseiten. Beim Öffnen können Verbindungsdaten an den jeweiligen Anbieter gelangen. Das Teilen oder Speichern eines Versbildes erfolgt auf deine Veranlassung; für die weitere Verarbeitung in einer ausgewählten App gelten deren Datenschutzhinweise. Ein Instagram-Widget ist nicht eingebunden.",
+ "E-Mail-Kontakt: Wenn du uns kontaktierst, verarbeiten wir deine Angaben zur Beantwortung deiner Anfrage (je nach Anliegen Art. 6 Abs. 1 lit. b oder f DSGVO). Wir speichern sie, solange dies zur Bearbeitung beziehungsweise zur Erfüllung gesetzlicher Aufbewahrungspflichten nötig ist.",
+ "Deine Rechte: Nach Maßgabe der DSGVO hast du Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit sowie Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen. Soweit eine Einwilligung erteilt wurde, kannst du sie jederzeit widerrufen. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit. Es finden keine automatisierten Entscheidungen mit rechtlicher oder vergleichbar erheblicher Wirkung statt."
+ ],
+ hr: [
+ "Voditelj obrade: Buna Bracelets, Carlo Gabriel Colak, Brahmsstraße 27, 63179 Obertshausen, Njemačka. Kontakt: bunabracelets@outlook.com.",
+ "Hosting: Stranicu pruža Vercel Inc. (SAD). Tehnički podaci o pristupu, poput IP adrese, vremena zahtjeva, preglednika i traženog resursa, mogu se obrađivati radi prikaza stranice, sigurnosti i otklanjanja pogrešaka. Svrha je pouzdan i siguran rad; predviđena pravna osnova naš je legitimni interes prema članku 6. stavku 1. točki (f) GDPR-a. Tehnički podaci o vezi potrebni su za učitavanje stranice. Zapisi o pristupu čuvaju se u skladu s tom svrhom i primjenjivim postavkama pružatelja hostinga.",
+ "Prijenos u treće zemlje: Vercel i njegovi pružatelji usluga mogu obrađivati podatke izvan EGP-a. U obavijesti o privatnosti i dodatku o obradi podataka Vercel navodi svoje certificiranje prema okviru EU–SAD za zaštitu podataka i ugovorne zaštitne mjere, uključujući standardne ugovorne klauzule (poveznice u nastavku).",
+ "Lokalne postavke: Radi osobnog dnevnog stiha i pamćenja jezika preglednik na vašem uređaju pohranjuje slučajni broj, prvi kalendarski dan i odabrani jezik. Ova aplikacija te vrijednosti ne šalje Buni. Ostaju pohranjene dok ih vi ili preglednik ne izbrišete. Predviđena osnova za funkcionalnu pohranu jest § 25. st. 2. t. 2. njemačkog TDDDG-a, u mjeri nužnoj za zatraženu uslugu; povezana obrada osobnih podataka temelji se na članku 6. stavku 1. točki (f) GDPR-a. Vrijednosti možete izbrisati u postavkama podataka web-mjesta u pregledniku. Kod aplikacije ne sadrži korisničke račune ni alate za oglašavanje ili analitiku.",
+ "Vanjske poveznice i dijeljenje: Instagram i izvor Biblije vanjske su stranice. Otvaranjem poveznice podaci o vezi mogu se prenijeti pružatelju tih usluga. Dijeljenje ili spremanje slike stiha pokrećete sami; za daljnju obradu u odabranoj aplikaciji vrijede njezina pravila privatnosti. Instagramov dodatak nije ugrađen.",
+ "Kontakt e-poštom: Ako nam se javite, obrađujemo podatke koje nam pružite radi odgovora na upit (ovisno o upitu, članak 6. stavak 1. točka (b) ili (f) GDPR-a). Čuvamo ih koliko je potrebno za obradu upita i ispunjenje zakonskih obveza čuvanja.",
+ "Vaša prava: U skladu s GDPR-om imate pravo na pristup, ispravak, brisanje, ograničenje i prenosivost podataka te prigovor na obradu na temelju legitimnog interesa. Ako ste dali privolu, možete je povući u bilo kojem trenutku. Možete se žaliti nadzornom tijelu, uključujući povjerenika za zaštitu podataka i slobodu informiranja u Hessenu. Ne donosimo automatizirane odluke s pravnim ili slično značajnim učincima."
+ ]
 };
 const languages: Language[] = ["en","de","hr"];
 const languageNames = {en:"English",de:"Deutsch",hr:"Hrvatski"};
@@ -76,14 +100,11 @@ async function storyImage(value:string,reference:string,palette:{fg:string;bg:st
    ctx.drawImage(mask,385,1465,310,93);
  }catch{ctx.textAlign="center";ctx.font="bold 54px Arial, sans-serif";ctx.fillText("buna",540,1500);}
  ctx.textAlign="center";ctx.font="25px Arial, sans-serif";ctx.fillText("@bunabracelets",540,1610);
- ctx.font="20px Arial, sans-serif";ctx.fillText("PREVIEW",540,1720);
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Image failed")),"image/png"));
 }
 export default function Home(){
  const [preferences,setPreferences]=useState<Preferences|null>(null);
  const [date,setDate]=useState<Date|null>(null);
- const [demoDay,setDemoDay]=useState(0);
- const [demoTheme,setDemoTheme]=useState<Theme|null>(null);
  const [expanded,setExpanded]=useState(false);
  const [dialog,setDialog]=useState<"legal"|"privacy"|"share"|null>(null);
  const [image,setImage]=useState<{key:string;file:File}|null>(null);
@@ -93,11 +114,6 @@ export default function Home(){
    let stop: (()=>void) | undefined;
    const timer=window.setTimeout(()=>{
      const initial=loadPreferences(storage());
-     const params=new URLSearchParams(location.search);
-     const shift=Number(params.get("demoDay")||0);
-     const theme=params.get("demoTheme");
-     if(Number.isInteger(shift)&&Math.abs(shift)<=365)setDemoDay(shift);
-     if(theme&&Object.hasOwn(themes,theme))setDemoTheme(theme as Theme);
      setPreferences(initial);
      stop=watchLocalDay(next=>{setDate(next);setExpanded(false);});
    },0);
@@ -105,9 +121,8 @@ export default function Home(){
  },[]);
  const lang=preferences?.language??"en";
  const labels=text[lang];
- const effectiveDate=date?new Date(date.getFullYear(),date.getMonth(),date.getDate()+demoDay):null;
- const verse=preferences&&effectiveDate?selectDailyVerse(catalog,preferences,effectiveDate):null;
- const palette=themes[demoTheme??(verse?.theme as Theme??"blue")];
+ const verse=preferences&&date?selectDailyVerse(catalog,preferences,date):null;
+ const palette=themes[(verse?.theme as Theme)??"blue"];
  const translated=verse?.translations[lang];
  const imageKey=verse?verse.id+"-"+lang+"-"+palette.bg:"";
  useEffect(()=>{document.documentElement.lang=lang;},[lang]);
@@ -162,13 +177,12 @@ export default function Home(){
      <a className="instagram" href="https://www.instagram.com/bunabracelets/" target="_blank" rel="noreferrer"><InstagramIcon/><span>@bunabracelets</span></a>
     </div>
     <div className="legal"><button type="button" onClick={()=>setDialog("legal")}>{labels.legal}</button><span>·</span><button type="button" onClick={()=>setDialog("privacy")}>{labels.privacy}</button></div>
-    <p className="preview-notice">{labels.demo}</p>
    </footer>
   </div>
   <dialog ref={modal} onClose={()=>setDialog(null)} style={colors} className="buna-dialog">
     <button className="close" type="button" onClick={()=>setDialog(null)} aria-label={labels.close}>×</button>
-    {dialog==="legal"&&<><h2>Impressum</h2><p>Buna Bracelets<br/>Carlo Gabriel Colak<br/>Brahmsstraße 27<br/>63179 Obertshausen, Deutschland</p><p><a href="mailto:bunabracelets@outlook.com">bunabracelets@outlook.com</a></p><p>{bibleNotice[lang]} <a href="https://ebible.org/engwebp/copyright.htm" target="_blank" rel="noreferrer">World English Bible</a>.</p><p>{lang==="de"?"Impressum: Entwurf, weitere Pflichtangaben werden vor Veröffentlichung geprüft.":lang==="hr"?"Impressum: nacrt, preostali obvezni podaci provjeravaju se prije objave.":"Legal notice: draft; remaining mandatory information will be checked before release."}</p></>}
-    {dialog==="privacy"&&<><h2>{labels.privacy}</h2>{privacyNotice[lang].map((paragraph,index)=><p key={index}>{paragraph}</p>)}<p><a href="mailto:bunabracelets@outlook.com">bunabracelets@outlook.com</a></p><p><a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">Vercel Privacy Notice</a></p></>}
+    {dialog==="legal"&&<><h2>Impressum</h2><p>Buna Bracelets<br/>Carlo Gabriel Colak<br/>Brahmsstraße 27<br/>63179 Obertshausen, Deutschland</p><p><a href="mailto:bunabracelets@outlook.com">bunabracelets@outlook.com</a></p><p>{bibleNotice[lang]} <a href="https://ebible.org/engwebp/copyright.htm" target="_blank" rel="noreferrer">World English Bible</a>.</p></>}
+    {dialog==="privacy"&&<><h2>{labels.privacy}</h2>{privacyNotice[lang].map((paragraph,index)=><p key={index}>{paragraph}</p>)}<p><a href="mailto:bunabracelets@outlook.com">bunabracelets@outlook.com</a></p><p><a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noreferrer">Vercel Privacy Notice</a> · <a href="https://vercel.com/legal/dpa" target="_blank" rel="noreferrer">Vercel DPA</a></p><p><a href="https://datenschutz.hessen.de/service/beschwerde-uebermitteln" target="_blank" rel="noreferrer">HBDI</a></p></>}
     {dialog==="share"&&<><h2>{labels.share}</h2>{shareError&&<p>{labels.shareError}</p>}<button onClick={download} type="button" className="pill" disabled={!image||image.key!==imageKey}>{labels.download}</button></>}
   </dialog>
  </main>;
